@@ -73,10 +73,14 @@ jobs:
         with:
           fetch-depth: 0 # full history, so gitleaks checks every commit
 
-      - name: Secret scan (gitleaks)
-        uses: gitleaks/gitleaks-action@v3
+      # Runs the gitleaks tool directly over EVERY commit. (The gitleaks
+      # GitHub Action fails on a repo's first push, so we don't use it.)
+      - name: Secret scan (gitleaks, full git history)
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_VERSION: "8.30.1"
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git . --redact --verbose
 
       - uses: actions/setup-python@v7
         with:
