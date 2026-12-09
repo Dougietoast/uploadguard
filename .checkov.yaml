@@ -1,0 +1,33 @@
+# Checkov = a scanner that reads Terraform and flags insecure settings.
+# It runs in the pipeline; any NEW finding fails the build.
+#
+# The checks skipped below were reviewed and consciously accepted for this
+# project. Each has the reason next to it. (In a company these would be
+# discussed with the security team, not just turned off.)
+
+framework:
+  - terraform
+compact: true
+quiet: true
+
+skip-check:
+  # --- Customer-managed KMS keys (each key costs ~$1/month). Data is still
+  #     encrypted at rest with AWS-managed keys (S3 AES-256, DynamoDB default).
+  - CKV_AWS_145 # S3 encrypted with KMS
+  - CKV_AWS_119 # DynamoDB encrypted with a customer-managed key
+  - CKV_AWS_158 # CloudWatch log group encrypted with KMS
+  - CKV_AWS_173 # Lambda env vars encrypted with KMS (they hold names, not secrets)
+
+  # --- Enterprise resilience / audit features out of scope for a class project
+  - CKV_AWS_144 # S3 cross-region replication (second region doubles cost)
+  - CKV_AWS_18 # S3 server access logging (needs a separate log bucket)
+  - CKV_AWS_338 # Keep logs 1 year (14 days is enough here; configurable)
+  - CKV2_AWS_62 # Event notifications on every bucket (only "incoming" needs one)
+
+  # --- Lambda extras
+  - CKV_AWS_50 # X-Ray tracing (would need xray:* on "*" - widens the role)
+  - CKV_AWS_116 # Dead-letter queue: failures are logged, and the file stays in
+                # "incoming" because delete happens last - nothing is lost
+  - CKV_AWS_115 # Reserved concurrency: new AWS accounts can't reserve it (limit 10)
+  - CKV_AWS_272 # Code signing (needs AWS Signer setup)
+  - CKV_AWS_117 # Run in a VPC (listed as an optional stretch goal in the README)

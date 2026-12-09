@@ -1,0 +1,17 @@
+# Settings for the Python tools used in this project.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/F = errors and bugs, I = import order, B = common bug patterns, S = security checks
+select = ["E", "F", "I", "B", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests use plain `assert` on purpose
+"tests/*" = ["S101"]

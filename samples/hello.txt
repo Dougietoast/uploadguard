@@ -1,0 +1,2 @@
+Hello from UploadGuard!
+This is a normal text file and should pass.

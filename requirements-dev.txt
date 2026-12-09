@@ -1,0 +1,5 @@
+# Tools for testing and linting (NOT deployed to Lambda - Lambda already has boto3)
+boto3>=1.35
+moto[s3,dynamodb]>=5.0
+pytest>=8.0
+ruff>=0.6
