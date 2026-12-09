@@ -50,7 +50,7 @@ BLOCKED_EXTENSIONS = {
 # Byte signatures of programs. A file starting with these is an executable,
 # no matter what its name says.
 EXECUTABLE_SIGNATURES = {
-    # b"MZ": "Windows executable (MZ header)",
+    b"MZ": "Windows executable (MZ header)",
     b"\x7fELF": "Linux executable (ELF header)",
 }
 
