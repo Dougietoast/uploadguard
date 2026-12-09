@@ -335,6 +335,9 @@ flowchart LR
 ### Lambda role: least-privilege policy
 ![Lambda role](docs/screenshots/08-lambda-role-policy.png)
 
+### Lambda invoke policy: only the incoming bucket, in this account, can trigger it
+![Lambda invoke policy](docs/screenshots/08b-lambda-invoke-policy.png)
+
 ### Results sorted in the processed bucket
 ![Processed bucket](docs/screenshots/09-processed-bucket.png)
 
@@ -368,6 +371,7 @@ Destroy **infra first**: its state lives in the bootstrap bucket.
 
 ## 14. Future improvements
 
+- Bootstrap was run as the account root user; a production setup would use an **IAM Identity Center admin user with MFA**
 - Pair with **GuardDuty Malware Protection for S3** for actual malware signatures
 - **Permissions boundary** on app roles created by the pipeline
 - Run Lambda in a **VPC with S3/DynamoDB gateway endpoints** (private network path)
